@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Tu Nombre</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Estilos adicionales para las páginas de detalle */
+        .project-detail {
+            display: none;
+        }
+
+        .project-detail.active {
+            display: block;
+        }
+
+        .portfolio-grid-section.hidden {
+            display: none;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 30px;
+            background: rgba(225, 6, 0, 0.1);
+            color: var(--color-acento);
+            border: 2px solid var(--color-acento);
+            border-radius: 30px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--color-acento);
+            color: #fff;
+            transform: translateX(-5px);
+            box-shadow: 0 10px 30px rgba(225, 6, 0, 0.4);
+        }
+
+        .project-detail-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--color-acento);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .project-category {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--color-dorado);
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .project-detail-image-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-detail-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .project-detail-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .project-section {
+            margin-bottom: 50px;
+        }
+
+        .project-section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--color-blanco);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            border-left: 5px solid var(--color-acento);
+            padding-left: 20px;
+        }
+
+        .project-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .tool-card {
+            background: linear-gradient(135deg, rgba(42, 42, 42, 0.6) 0%, rgba(26, 26, 26, 0.8) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(225, 6, 0, 0.2);
+            transition: all 0.4s ease;
+        }
+
+        .tool-card:hover {
+            border-color: var(--color-acento);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(225, 6, 0, 0.3);
+        }
+
+        .tool-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: var(--color-acento);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .tool-card p {
+            font-size: 1rem;
+            color: #bbb;
+        }
+
+        .concept-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .concept-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        .concept-list li strong {
+            color: var(--color-acento);
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .project-cta {
+            text-align: center;
+            margin-top: 80px;
+            padding: 60px 30px;
+            background: linear-gradient(135deg, rgba(225, 6, 0, 0.1) 0%, rgba(42, 42, 42, 0.3) 100%);
+            border-radius: 30px;
+        }
+
+        .project-cta h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--color-blanco);
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="portafolio.html">Mi Portafolio</a></li>
+                <li><a href="contact.html">Contact Me</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="portfolio-page">
+        <!-- Vista principal del portafolio -->
+        <div class="container portfolio-grid-section" id="portfolioGrid">
+            <h1 class="page-title">Proyectos Destacados</h1>
+            <p class="subtitle">Una selección de mi trabajo, fusionando diseño y funcionalidad.</p>
+
+            <section class="portfolio-grid">
+
+                <article class="project-item" onclick="showProject('gq')">
+                    <img src="img/Mesa de trabajo 1.png" alt="Arte urbano GQ Magazine" class="project-image">
+                    <div class="project-overlay">
+                        <h3>GQ Magazine - Arte Urbano</h3>
+                        <p>Diseño editorial que fusiona la vibrante urbanidad con arte contemporáneo, capturando la
+                            esencia de la cultura callejera moderna.</p>
+                        <a href="javascript:void(0)" class="view-project-btn">Ver Detalles</a>
+                    </div>
+                </article>
+
+                <article class="project-item" onclick="showProject('collage')">
+                    <img src="img/ARLEY BUSTILLO-2.jpg" alt="Collage urbano B&N" class="project-image">
+                    <div class="project-overlay">
+                        <h3>Collage Urbano Monocromático</h3>
+                        <p>Exploración de texturas y composición urbana. Trabajo en Photoshop que representa la estética
+                            de la calle con un enfoque artístico en blanco y negro.</p>
+                        <a href="javascript:void(0)" class="view-project-btn">Ver Detalles</a>
+                    </div>
+                </article>
+
+                <article class="project-item" onclick="showProject('caballero')">
+                    <img src="img/1762979517647-19725908-9bd6-4730-90a8-93891d895111_1.jpg"
+                        alt="Ilustración de fantasía nocturna" class="project-image">
+                    <div class="project-overlay">
+                        <h3>Caballero Nocturno - Arte Digital</h3>
+                        <p>Ilustración creada con Adobe Illustrator y Photoshop. Composición dramática que mezcla
+                            elementos urbanos con fantasía, enfocada en atmósfera y luz.</p>
+                        <a href="javascript:void(0)" class="view-project-btn">Ver Detalles</a>
+                    </div>
+                </article>
+
+                <article class="project-item" onclick="showProject('abstraccion')">
+                    <img src="img/1761936747600-72b43297-fabb-4ca1-8348-515aebad3cd9_1.jpg"
+                        alt="Diseño urbano abstracto" class="project-image">
+                    <div class="project-overlay">
+                        <h3>Abstracción Urbana</h3>
+                        <p>Proyecto que representa la urbanidad moderna a través del arte abstracto. Diseñado con
+                            Photoshop y Adobe Illustrator para capturar la energía de la ciudad.</p>
+                        <a href="javascript:void(0)" class="view-project-btn">Ver Detalles</a>
+                    </div>
+                </article>
+
+                <article class="project-item" onclick="showProject('animacion')">
+                    <video class="project-image" autoplay loop muted playsinline>
+                        <source src="media/arley_animacion.mp4" type="video/mp4">
+                    </video>
+                    <div class="project-overlay">
+                        <h3>Motion Graphics Urbano</h3>
+                        <p>Animación digital creada con After Effects que da vida al diseño estático. Movimiento fluido
+                            que captura la energía urbana en cada frame.</p>
+                        <a href="javascript:void(0)" class="view-project-btn">Ver Detalles</a>
+                    </div>
+                </article>
+
+            </section>
+        </div>
+
+        <!-- Proyecto GQ Magazine -->
+        <div class="container project-detail" id="project-gq">
+            <a href="javascript:void(0)" onclick="hideProjects()" class="back
+            -btn">← Volver al Portafolio</a>
+
+            <h1 class="project-detail-title animate-name">GQ Magazine - Arte Urbano</h1>
+            <p class="project-category animate-subtitle">Diseño Editorial | 2024</p>
+
+            <div class="project-detail-image-container">
+                <img src="img/Mesa de trabajo 1.png" alt="GQ Magazine Arte Urbano" class="project-detail-image">
+            </div>
+
+            <div class="project-detail-content">
+                <section class="project-section">
+                    <h2>Sobre el Proyecto</h2>
+                    <p class="animate-paragraph">
+                        Este diseño editorial para GQ Magazine representa la fusión perfecta entre la cultura urbana
+                        moderna y el diseño sofisticado.
+                        El proyecto captura la esencia de la estética callejera, transformándola en una pieza de diseño
+                        premium que refleja
+                        la energía vibrante de la ciudad contemporánea.
+                    </p>
+                    <p class="animate-paragraph">
+                        La composición utiliza elementos visuales audaces y tipografía impactante para crear un diseño
+                        que no solo
+                        informa, sino que cuenta una historia sobre la intersección entre la moda urbana y el arte
+                        callejero.
+                    </p>
+                </section>
+
+                <section class="project-section">
+                    <h2>Herramientas & Técnicas</h2>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <h3>Adobe Photoshop</h3>
+                            <p>Edición de imágenes, ajustes de color, composición fotográfica y efectos especiales para
+                                crear la atmósfera urbana perfecta.</p>
+                        </div>
+                        <div class="tool-card">
+                            <h3>Adobe Illustrator</h3>
+                            <p>Diseño de tipografía personalizada, elementos vectoriales y layout editorial con
+                                precisión profesional.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="project-section">
+                    <h2>Concepto Creativo</h2>
+                    <p class="animate-paragraph">
+                        El proyecto se inspira en la energía de las calles, donde el arte y la cultura se encuentran.
+                        Utilizando una paleta
+                        de colores vibrantes dominada por el rojo característico de la marca, el diseño captura la
+                        atención mientras
+                        mantiene la sofisticación editorial que GQ representa.
+                    </p>
+                    <ul class="concept-list">
+                        <li><strong>Inspiración:</strong> Cultura urbana y arte callejero contemporáneo</li>
+                        <li><strong>Paleta de colores:</strong> Rojo intenso, negro profundo, blancos limpios</li>
+                        <li><strong>Tipografía:</strong> Moderna, audaz y dinámica</li>
+                        <li><strong>Mood:</strong> Energético, premium, urbano</li>
+                    </ul>
+                </section>
+
+                <section class="project-section">
+                    <h2>Resultados</h2>
+                    <p class="animate-paragraph">
+                        El diseño logra comunicar la visión de una marca urbana moderna mientras mantiene los estándares
+                        de calidad editorial.
+                        La combinación de elementos gráficos fuertes con espacios en blanco estratégicos crea un
+                        equilibrio visual que
+                        atrapa la atención del espectador y facilita la lectura.
+                    </p>
+                </section>
+            </div>
+
+            <div class="project-cta">
+                <h3>¿Te gustó este proyecto?</h3>
+                <a href="contact.html" class="btn-start">Trabajemos Juntos</a>
+            </div>
+        </div>
+
+        <!-- Proyecto Collage -->
+        <div class="container project-detail" id="project-collage">
+            <a href="javascript:void(0)" onclick="hideProjects()" class="back-btn">← Volver al Portafolio</a>
+
+            <h1 class="project-detail-title animate-name">Collage Urbano Monocromático</h1>
+            <p class="project-category animate-subtitle">Arte Digital | 2024</p>
+
+            <div class="project-detail-image-container">
+                <img src="img/ARLEY BUSTILLO-2.jpg" alt="Collage Urbano Monocromático" class="project-detail-image">
+            </div>
+
+            <div class="project-detail-content">
+                <section class="project-section">
+                    <h2>Sobre el Proyecto</h2>
+                    <p class="animate-paragraph">
+                        Este collage monocromático es una exploración profunda de las texturas urbanas y la composición
+                        visual en blanco y negro.
+                        El proyecto captura la esencia cruda de la estética callejera, utilizando únicamente escalas de
+                        grises para
+                        enfatizar las formas, contrastes y narrativas visuales de la cultura urbana.
+                    </p>
+                    <p class="animate-paragraph">
+                        A través de la yuxtaposición de elementos iconográficos estadounidenses y símbolos urbanos, la
+                        obra crea una
+                        conversación visual sobre la identidad, la cultura y el paisaje urbano contemporáneo.
+                    </p>
+                </section>
+
+                <section class="project-section">
+                    <h2>Herramientas & Técnicas</h2>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <h3>Adobe Photoshop</h3>
+                            <p>Composición de collage digital, manipulación de imágenes, ajustes tonales en blanco y
+                                negro,
+                                y técnicas avanzadas de fusión para crear transiciones suaves entre elementos.</p>
+                        </div>
+                        <div class="tool-card">
+                            <h3>Técnicas Aplicadas</h3>
+                            <p>Máscaras de capa, modos de fusión, ajustes de curvas y niveles, texturas superpuestas,
+                                y composición estratégica para balance visual.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="project-section">
+                    <h2>Concepto Creativo</h2>
+                    <p class="animate-paragraph">
+                        El proyecto nace de la necesidad de deconstruir y reconstruir la narrativa urbana. Al eliminar
+                        el color,
+                        se obliga al espectador a enfocarse en las formas, texturas y la interacción entre los
+                        elementos,
+                        creando una experiencia visual más contemplativa e intensa.
+                    </p>
+                    <ul class="concept-list">
+                        <li><strong>Inspiración:</strong> Fotografía urbana documental y arte de la calle</li>
+                        <li><strong>Estilo:</strong> Monocromático de alto contraste</li>
+                        <li><strong>Elementos:</strong> Iconografía americana, texturas urbanas, símbolos culturales
+                        </li>
+                        <li><strong>Mensaje:</strong> Exploración de identidad y cultura urbana</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="project-cta">
+                <h3>¿Interesado en colaborar?</h3>
+                <a href="contact.html" class="btn-start">Contáctame</a>
+            </div>
+        </div>
+
+        <!-- Proyecto Caballero -->
+        <div class="container project-detail" id="project-caballero">
+            <a href="javascript:void(0)" onclick="hideProjects()" class="back-btn">← Volver al Portafolio</a>
+
+            <h1 class="project-detail-title animate-name">Caballero Nocturno - Arte Digital</h1>
+            <p class="project-category animate-subtitle">Ilustración Digital | 2024</p>
+
+            <div class="project-detail-image-container">
+                <img src="img/1762979517647-19725908-9bd6-4730-90a8-93891d895111_1.jpg" alt="Caballero Nocturno"
+                    class="project-detail-image">
+            </div>
+
+            <div class="project-detail-content">
+                <section class="project-section">
+                    <h2>Sobre el Proyecto</h2>
+                    <p class="animate-paragraph">
+                        "Caballero Nocturno" es una ilustración digital que fusiona elementos de fantasía épica con la
+                        estética urbana
+                        contemporánea. La obra presenta una composición dramática centrada en la atmósfera nocturna y el
+                        uso magistral
+                        de la luz como elemento narrativo principal.
+                    </p>
+                    <p class="animate-paragraph">
+                        Este proyecto explora la intersección entre lo mítico y lo moderno, creando una narrativa visual
+                        que transporta
+                        al espectador a un mundo donde la fantasía se encuentra con la realidad urbana bajo un cielo
+                        estrellado.
+                    </p>
+                </section>
+
+                <section class="project-section">
+                    <h2>Herramientas & Técnicas</h2>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <h3>Adobe Illustrator</h3>
+                            <p>Creación de elementos vectoriales, diseño de la silueta del caballero, formas geométricas
+                                y elementos compositivos que dan estructura a la escena.</p>
+                        </div>
+                        <div class="tool-card">
+                            <h3>Adobe Photoshop</h3>
+                            <p>Trabajo de iluminación atmosférica, efectos de luz estelar, texturas nocturnas,
+                                gradientes celestiales y composición final de todos los elementos.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="project-section">
+                    <h2>Concepto Creativo</h2>
+                    <ul class="concept-list">
+                        <li><strong>Inspiración:</strong> Épica medieval fusionada con elementos urbanos modernos</li>
+                        <li><strong>Paleta:</strong> Azules profundos, morados nocturnos y brillos estelares</li>
+                        <li><strong>Iluminación:</strong> Dramática y atmosférica con fuente de luz natural</li>
+                        <li><strong>Tema:</strong> El viaje del héroe bajo las estrellas</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="project-cta">
+                <h3>¿Necesitas ilustración digital?</h3>
+                <a href="contact.html" class="btn-start">Hablemos</a>
+            </div>
+        </div>
+
+        <!-- Proyecto Abstracción -->
+        <div class="container project-detail" id="project-abstraccion">
+            <a href="javascript:void(0)" onclick="hideProjects()" class="back-btn">← Volver al Portafolio</a>
+
+            <h1 class="project-detail-title animate-name">Abstracción Urbana</h1>
+            <p class="project-category animate-subtitle">Arte Abstracto Digital | 2024</p>
+
+            <div class="project-detail-image-container">
+                <img src="img/1761936747600-72b43297-fabb-4ca1-8348-515aebad3cd9_1.jpg" alt="Abstracción Urbana"
+                    class="project-detail-image">
+            </div>
+
+            <div class="project-detail-content">
+                <section class="project-section">
+                    <h2>Sobre el Proyecto</h2>
+                    <p class="animate-paragraph">
+                        "A bstracción Urbana" es un diseño promocional creado para un evento de Halloween en Shôko.
+                    </p>
+                    <p class="animate-paragraph">
+                        La estética principal es urbana y oscura, utilizando una tipografía gótica que contrasta con un
+                        vibrante color naranja.
+                    </p>
+                    <p class="animate-paragraph">
+                        Elementos como telarañas y murciélagos se incorporaron para evocar una atmósfera de fiesta
+                        nocturna.
+                    </p>
+                    <p class="animate-paragraph">
+                        Este evento, protagonizado por el artista ROA, tuvo lugar el viernes 31 de octubre en el Hotel
+                        El Prado.
+                </section>
+
+                <section class="project-section">
+                    <h2>Herramientas & Técnicas</h2>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <h3>Adobe Photoshop</h3>
+                            <p>Composición de capas múltiples, manipulación de texturas, efectos de distorsión,
+                                ajustes cromáticos y técnicas de fusión para crear profundidad visual.</p>
+                        </div>
+                        <div class="tool-card">
+                            <h3>Adobe Illustrator</h3>
+                            <p>Creación de formas geométricas abstractas, vectores dinámicos, elementos gráficos
+                                y estructuras compositivas que guían la narrativa visual.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="project-section">
+                    <h2>Concepto Creativo</h2>
+                    <ul class="concept-list">
+                        <li><strong>Inspiración:</strong> Energía urbana, movimiento de la ciudad, ritmos visuales</li>
+                        <li><strong>Estilo:</strong> Abstracción geométrica con elementos orgánicos</li>
+                        <li><strong>Colores:</strong> Paleta urbana vibrante con contrastes dramáticos</li>
+                        <li><strong>Concepto:</strong> Deconstrucción y reconstrucción del paisaje urbano</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="project-cta">
+                <h3>¿Te interesa el arte digital urbano?</h3>
+                <a href="contact.html" class="btn-start">Conversemos</a>
+            </div>
+        </div>
+        </div>
+
+        <!-- Proyecto Animación -->
+        <div class="container project-detail" id="project-animacion">
+            <a href="javascript:void(0)" onclick="hideProjects()" class="back-btn">← Volver al Portafolio</a>
+
+            <h1 class="project-detail-title animate-name">Motion Graphics Urbano</h1>
+            <p class="project-category animate-subtitle">Animación Digital | 2024</p>
+
+            <div class="project-detail-image-container">
+                <video width="100%" controls autoplay loop style="border-radius: 20px;">
+                    <source src="media/arley_animacion.mp4" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+            </div>
+
+            <div class="project-detail-content">
+                <section class="project-section">
+                    <h2>Sobre el Proyecto</h2>
+                    <p class="animate-paragraph">
+                        Este proyecto de motion graphics representa la evolución natural del diseño estático hacia el
+                        movimiento dinámico.
+                        La animación captura la esencia del ritmo urbano, transformando elementos gráficos en una
+                        experiencia visual
+                        fluida que comunica energía, modernidad y sofisticación.
+                    </p>
+                    <p class="animate-paragraph">
+                        Cada frame ha sido cuidadosamente diseñado para crear transiciones suaves que guían la mirada
+                        del espectador
+                        a través de una narrativa visual coherente. El movimiento no es solo decorativo, sino que cuenta
+                        una historia
+                        sobre la cultura urbana contemporánea y la intersección entre arte y diseño digital.
+                    </p>
+                </section>
+
+                <section class="project-section">
+                    <h2>Herramientas & Técnicas</h2>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <h3>Adobe After Effects</h3>
+                            <p>Animación principal, composición de capas, efectos de movimiento, keyframing avanzado,
+                                y sincronización temporal para crear transiciones fluidas y profesionales.</p>
+                        </div>
+                        <div class="tool-card">
+                            <h3>Adobe Illustrator & Photoshop</h3>
+                            <p>Diseño de assets vectoriales y rasterizados, preparación de elementos gráficos,
+                                creación de texturas y elementos visuales optimizados para animación.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="project-section">
+                    <h2>Proceso Creativo</h2>
+                    <p class="animate-paragraph">
+                        El proyecto comenzó con un storyboard detallado que mapeaba cada transición y movimiento clave.
+                        Los elementos fueron diseñados primero en Illustrator para mantener la escalabilidad perfecta,
+                        luego importados a After Effects donde cobraron vida a través de animaciones cuidadosamente
+                        coreografiadas.
+                    </p>
+                    <ul class="concept-list">
+                        <li><strong>Concepto:</strong> Ritmo urbano y energía en movimiento</li>
+                        <li><strong>Timing:</strong> Animaciones sincronizadas con precisión milimétrica</li>
+                        <li><strong>Estilo:</strong> Motion graphics moderno con estética Jordan 23</li>
+                        <li><strong>Duración:</strong> Optimizada para impacto máximo en redes sociales</li>
+                    </ul>
+                </section>
+
+                <section class="project-section">
+                    <h2>Técnicas de Animación</h2>
+                    <p class="animate-paragraph">
+                        Se utilizaron técnicas avanzadas de motion graphics incluyendo:
+                    </p>
+                    <ul class="concept-list">
+                        <li><strong>Easing:</strong> Curvas de movimiento personalizadas para transiciones naturales
+                        </li>
+                        <li><strong>Layering:</strong> Composición en profundidad con paralaje visual</li>
+                        <li><strong>Efectos:</strong> Blur de movimiento, glow, y efectos de partículas</li>
+                        <li><strong>Color Grading:</strong> Paleta vibrante con ajustes dinámicos de color</li>
+                    </ul>
+                </section>
+
+                <section class="project-section">
+                    <h2>Impacto Visual</h2>
+                    <p class="animate-paragraph">
+                        La animación logra capturar la atención en los primeros segundos, manteniendo el interés del
+                        espectador
+                        a través de cambios visuales constantes pero coherentes. El resultado es una pieza que funciona
+                        perfectamente tanto en redes sociales como en presentaciones profesionales, demostrando
+                        versatilidad
+                        y dominio técnico del motion graphics.
+                    </p>
+                </section>
+            </div>
+
+            <div class="project-cta">
+                <h3>¿Necesitas animación para tu marca?</h3>
+                <a href="contact.html" class="btn-start">Trabajemos Juntos</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Arley Bustillo. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function showProject(projectId) {
+            // Ocultar el grid de proyectos
+            document.getElementById('portfolioGrid').classList.add('hidden');
+
+            // Ocultar todos los detalles de proyectos
+            const allProjects = document.querySelectorAll('.project-detail');
+            allProjects.forEach(project => {
+                project.classList.remove('active');
+            });
+
+            // Mostrar el proyecto seleccionado
+            document.getElementById('project-' + projectId).classList.add('active');
+
+            // Scroll al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideProjects() {
+            // Mostrar el grid de proyectos
+            document.getElementById('portfolioGrid').classList.remove('hidden');
+
+            // Ocultar todos los detalles de proyectos
+            const allProjects = document.querySelectorAll('.project-detail');
+            allProjects.forEach(project => {
+                project.classList.remove('active');
+            });
+
+            // Scroll al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
